@@ -120,18 +120,6 @@ python -m pytest -q
 python -m compileall -q api auxiliares datos negocio presentacion integraciones
 ```
 
-## Manual de instalación y publicación
 
-La instalación detallada de Python, VS Code, la extensión Python, MySQL Server, MySQL Workbench y Git está documentada en [MANUAL_INSTALACION_Y_PUBLICACION.md](MANUAL_INSTALACION_Y_PUBLICACION.md). También incluye la prueba de la API, la demostración de JsonPlaceholder y la publicación desde VS Code hacia GitHub.
-
-## Referencias de la guía docente
-
-- [AP_N2_C2_API](https://github.com/baileytorch/AP_N2_C2_API)
-- [IEI_N2_C2_API](https://github.com/baileytorch/IEI_N2_C2_API)
-
-La integración con JsonPlaceholder está aislada en `integraciones/jsonplaceholder.py`; no reemplaza la lógica del control de vehículos ni mezcla datos de demostración con la base real.
-
-
-## Modelos de la guía docente
 
 Los modelos de JsonPlaceholder se mantienen en módulos separados dentro de `datos/modelos/`, tal como en los repositorios del docente. `jsonplaceholder_models.py` centraliza las relaciones Peewee y los archivos individuales reexportan cada entidad para conservar los nombres y rutas esperados. La base de datos del taller y la base JsonPlaceholder son esquemas independientes.
