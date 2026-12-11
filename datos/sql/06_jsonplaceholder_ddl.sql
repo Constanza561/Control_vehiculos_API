@@ -1,0 +1,103 @@
+USE jsonplaceholder;
+
+CREATE TABLE IF NOT EXISTS geos (
+    id INTEGER AUTO_INCREMENT,
+    lat DECIMAL(10,4) NOT NULL,
+    lng DECIMAL(10,4) NOT NULL,
+    CONSTRAINT pk_geos PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS addresses (
+    id INTEGER AUTO_INCREMENT,
+    street VARCHAR(50) NOT NULL,
+    suite VARCHAR(25) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    zipcode VARCHAR(20) NOT NULL,
+    geo_id INTEGER NOT NULL,
+    CONSTRAINT pk_addresses PRIMARY KEY (id),
+    CONSTRAINT fk_addresses_geos FOREIGN KEY (geo_id)
+        REFERENCES geos(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS companies (
+    id INTEGER AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    catchPhrase TEXT NOT NULL,
+    bs VARCHAR(255) NOT NULL,
+    CONSTRAINT pk_companies PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    username VARCHAR(25) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    address_id INTEGER NOT NULL,
+    phone VARCHAR(50) NOT NULL,
+    website VARCHAR(2048) NOT NULL,
+    company_id INTEGER NOT NULL,
+    CONSTRAINT pk_users PRIMARY KEY (id),
+    CONSTRAINT fk_users_addresses FOREIGN KEY (address_id)
+        REFERENCES addresses(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_users_companies FOREIGN KEY (company_id)
+        REFERENCES companies(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS posts (
+    id INTEGER AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    body TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    CONSTRAINT pk_posts PRIMARY KEY (id),
+    CONSTRAINT fk_posts_users FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS comments (
+    id INTEGER AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    body TEXT NOT NULL,
+    post_id INTEGER NOT NULL,
+    CONSTRAINT pk_comments PRIMARY KEY (id),
+    CONSTRAINT fk_comments_posts FOREIGN KEY (post_id)
+        REFERENCES posts(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS albums (
+    id INTEGER AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    user_id INTEGER NOT NULL,
+    CONSTRAINT pk_albums PRIMARY KEY (id),
+    CONSTRAINT fk_albums_users FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS photos (
+    id INTEGER AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    url VARCHAR(2048) NOT NULL,
+    thumbnailUrl VARCHAR(2048) NOT NULL,
+    album_id INTEGER NOT NULL,
+    CONSTRAINT pk_photos PRIMARY KEY (id),
+    CONSTRAINT fk_photos_albums FOREIGN KEY (album_id)
+        REFERENCES albums(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS todos (
+    id INTEGER AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    completed TINYINT(1) NOT NULL DEFAULT 0,
+    user_id INTEGER NULL,
+    CONSTRAINT pk_todos PRIMARY KEY (id),
+    CONSTRAINT fk_todos_users FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;

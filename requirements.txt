@@ -1,0 +1,10 @@
+peewee==4.5.1
+PyMySQL==1.2.3
+python-decouple==3.8
+bcrypt==5.0.0
+prettytable==3.17.0
+pytest==9.0.3
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+requests==2.32.3
+httpx==0.28.1
